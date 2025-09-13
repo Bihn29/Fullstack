@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 4: Sắp xếp 3 số</title>
+ 
+</head>
+<body>
+  <h3>Bài 4: Sắp xếp 3 số tăng dần</h3>
+
+  <p>
+    <label for="a">Nhập số a:</label>
+    <input type="number" id="a" name="a"" />
+  </p>
+  <p>
+    <label for="b">Nhập số b:</label>
+    <input type="number" id="b" name="b" />
+  </p>
+  <p>
+    <label for="c">Nhập số c:</label>
+    <input type="number" id="c" name="c" />
+  </p>
+
+  <button onclick="sortNumbers()">Sắp xếp</button>
+
+  <p id="result"></p>
+
+  <script>
+    function sortNumbers() {
+      let a = parseFloat(document.getElementById("a").value);
+      let b = parseFloat(document.getElementById("b").value);
+      let c = parseFloat(document.getElementById("c").value);
+
+      if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        document.getElementById("result").innerText = "nhập đủ 3 số";
+        return;
+      }
+
+      let arr = [a, b, c];
+      arr.sort(function (x, y) {
+        return x - y;
+      });
+
+      document.getElementById("result").innerText =
+        "Thứ tự tăng dần: " + arr.join(", ");
+    }
+  </script>
+</body>
+</html>

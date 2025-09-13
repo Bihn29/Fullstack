@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoán vị 2 số</title>
+</head>
+<body>
+    <h3>Hoán vị 2 số không dùng biến trung gian</h3>
+ 
+  <form id="swap-form">
+    <p>
+      <label for="a">Nhập số a:</label>
+      <input type="number" id="a" name="a" />
+    </p>
+    <p>
+      <label for="b">Nhập số b:</label>
+      <input type="number" id="b" name="b" />
+    </p>
+    <button type="button" id="swap-btn">Hoán vị</button>
+  </form>
+
+  <p id="result" aria-live="polite"></p>
+
+  <script>
+    function swapNumbers() {
+      let a = parseInt(document.getElementById("a").value, 10);
+      let b = parseInt(document.getElementById("b").value, 10);
+
+      const result = document.getElementById("result");
+
+      if (Number.isNaN(a) || Number.isNaN(b)) {
+        result.textContent = "nhập đủ 2 số";
+        return;
+      }
+
+      a = a + b;
+      b = a - b;
+      a = a - b;
+
+      result.textContent = `Sau khi hoán vị: a = ${a}, b = ${b}`;
+    }
+
+    document.getElementById("swap-btn").addEventListener("click", swapNumbers);
+  </script>
+</body>
+</html>
